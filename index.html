@@ -112,6 +112,35 @@
             </div>
         </a>
 
+        <a href="https://architrixs.github.io/KhojCraft" class="bento-item bg-teal span-2x1 khojcraft-card torch-card" aria-label="KhojCraft: printable, screen-free treasure hunt generator">
+            <div class="noise-overlay"></div>
+            <i class="ri-treasure-map-line khojcraft-glyph" aria-hidden="true"></i>
+
+            <div class="pos-top-right">
+                <div style="border: 1px solid rgba(255,255,255,0.3); padding: 4px 8px; border-radius: 4px; display: inline-flex; align-items: center; gap: 8px;">
+                    <i class="ri-scissors-cut-line" style="font-size: 0.85rem; opacity: 0.85;"></i>
+                    <span class="type-tech" style="font-size: 0.75rem;">OFFLINE PUZZLE</span>
+                </div>
+            </div>
+
+
+            <div class="pos-btm-left" style="max-width: 72%;">
+                <h3 class="type-poster hover-stretch khojcraft-title" style="font-size: clamp(2.2rem, 3.2vw, 3rem); line-height: 0.95; margin-bottom: 10px;">KHOJCRAFT</h3>
+
+                <div class="khojcraft-list" style="margin-top: 14px;">
+                    <div class="khojcraft-list-item">
+                        <span class="type-tech" style="opacity: 0.85;">A screen-free treasure hunt for kids</span>
+                    </div>
+                    <div class="khojcraft-list-item"><span class="type-tech" style="opacity: 0.85;">generated in minutes</span></div>
+                </div>
+            </div>
+
+            <div class="pos-btm-right" style="display: flex; align-items: center; gap: 10px;">
+                <span class="type-tech" style="opacity: 0.7;">OPEN</span>
+                <i class="ri-arrow-right-up-line" style="font-size: 1.5rem;"></i>
+            </div>
+        </a>
+
         <a href="https://github.com/Architrixs/Wattpad2Epub" class="bento-item bg-wattpad span-1x1">
             <div class="noise-overlay"></div>
             
@@ -413,6 +442,34 @@
                 }, totalAnimationTime);
             }
         }
+
+        // TORCH EFFECT (scoped to .torch-card)
+        (function initTorchCards() {
+            const torchCards = document.querySelectorAll('.torch-card');
+            if (!torchCards.length) return;
+
+            const setFromEvent = (card, clientX, clientY) => {
+                const rect = card.getBoundingClientRect();
+                const x = Math.max(0, Math.min(rect.width, clientX - rect.left));
+                const y = Math.max(0, Math.min(rect.height, clientY - rect.top));
+                card.style.setProperty('--mx', `${(x / rect.width) * 100}%`);
+                card.style.setProperty('--my', `${(y / rect.height) * 100}%`);
+            };
+
+            torchCards.forEach((card) => {
+                card.addEventListener('mousemove', (e) => setFromEvent(card, e.clientX, e.clientY));
+                card.addEventListener('mouseleave', () => {
+                    card.style.setProperty('--mx', '50%');
+                    card.style.setProperty('--my', '50%');
+                });
+
+                card.addEventListener('touchmove', (e) => {
+                    const t = e.touches && e.touches[0];
+                    if (!t) return;
+                    setFromEvent(card, t.clientX, t.clientY);
+                }, { passive: true });
+            });
+        })();
     </script>
 </body>
 </html>

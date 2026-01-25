@@ -189,6 +189,88 @@ a { text-decoration: none; color: inherit; transition: opacity 0.2s ease; }
 .pos-top-right { position: absolute; top: 25px; right: 25px; z-index: 2; }
 .pos-center    { display: flex; align-items: center; justify-content: center; height: 100%; width: 100%; z-index: 2; flex-direction: column;}
 
+/* --- PROJECT: KHOJCRAFT --- */
+.khojcraft-glyph {
+    position: absolute;
+    right: -30px;
+    top: -35px;
+    font-size: 13rem;
+    opacity: 0.12;
+    transform: rotate(12deg);
+    z-index: 1;
+    pointer-events: none;
+}
+
+.khojcraft-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.khojcraft-list-item {
+    display: inline-flex;
+    gap: 10px;
+    align-items: baseline;
+}
+
+.khojcraft-title {
+    position: relative;
+    display: inline-block;
+}
+
+/* Animated highlight text (only on hover so it's not overdone) */
+.khojcraft-card:hover .khojcraft-title {
+    background: linear-gradient(90deg, rgba(255,255,255,0.15), rgba(255,255,255,1), rgba(255,255,255,0.15));
+    background-size: 220% 100%;
+    animation: khojcraftShimmer 1.8s ease-in-out infinite;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: none;
+}
+
+@keyframes khojcraftShimmer {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 100% 50%; }
+}
+
+/* Torch / spotlight reveal (scoped) */
+.torch-card {
+    --mx: 50%;
+    --my: 50%;
+}
+
+.torch-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+    background:
+        radial-gradient(
+            circle 140px at var(--mx) var(--my),
+            rgba(0,0,0,0) 0%,
+            rgba(0,0,0,0) 45%,
+            rgba(0,0,0,0.78) 75%,
+            rgba(0,0,0,0.92) 100%
+        );
+}
+
+.torch-card:hover::after {
+    opacity: 1;
+}
+
+/* Keep foreground content above the torch overlay */
+.torch-card .pos-top-left,
+.torch-card .pos-top-right,
+.torch-card .pos-btm-left,
+.torch-card .pos-btm-right,
+.torch-card .pos-center {
+    z-index: 4;
+}
+
 /* --- HERO ANIMATION --- */
 
 .hero-card #wrapper {
