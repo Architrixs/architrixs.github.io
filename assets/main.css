@@ -22,6 +22,7 @@
     --color-graphite:     #2c3e50;
 	--color-wattpad: #FF6122; /* Signature Wattpad Orange */
     --color-ambit: #161826;
+    --color-bubble: #0c223a;
 }
 
 /* LIGHT Mode Overrides */
@@ -38,6 +39,7 @@
     --color-royal-blue:  #2b4c7e;
     --color-brown:       #5c3a1a;
     --color-ambit:       #2d334a;
+    --color-bubble:      #175c82;
 }
 
 /* Theme Toggle Button Styling */
@@ -146,6 +148,20 @@ a { text-decoration: none; color: inherit; transition: opacity 0.2s ease; }
 }
 [data-theme="light"] .bg-ambit {
     background: radial-gradient(circle at 82% 18%, rgba(129, 140, 248, 0.25), rgba(45, 51, 74, 0.98) 75%), var(--color-ambit);
+    color: white;
+}
+.bg-bubble {
+    background:
+        radial-gradient(circle at 82% 24%, rgba(56, 189, 248, 0.28), transparent 55%),
+        radial-gradient(circle at 68% 82%, rgba(255, 107, 158, 0.16), transparent 50%),
+        var(--color-bubble);
+    color: white;
+}
+[data-theme="light"] .bg-bubble {
+    background:
+        radial-gradient(circle at 82% 24%, rgba(56, 189, 248, 0.35), transparent 55%),
+        radial-gradient(circle at 68% 82%, rgba(255, 107, 158, 0.18), transparent 50%),
+        var(--color-bubble);
     color: white;
 }
 
@@ -351,6 +367,155 @@ a { text-decoration: none; color: inherit; transition: opacity 0.2s ease; }
     100% { background-position: 100% 50%; }
 }
 
+/* --- PROJECT: BUBBLE FACTORY --- */
+.bubble-stage {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.bubble-orb {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: auto;
+    cursor: pointer;
+}
+
+.bubble-orb-skin {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.38);
+    background:
+        radial-gradient(circle at 30% 28%, rgba(255, 255, 255, 0.65) 0%, rgba(255, 255, 255, 0.12) 18%, transparent 45%),
+        radial-gradient(circle at 75% 75%, rgba(255, 107, 158, 0.32) 0%, transparent 55%),
+        radial-gradient(circle at 25% 75%, rgba(56, 189, 248, 0.32) 0%, rgba(124, 58, 237, 0.12) 65%, rgba(255, 255, 255, 0.06) 100%);
+    box-shadow:
+        inset 0 0 18px rgba(56, 189, 248, 0.28),
+        inset -6px -8px 16px rgba(255, 107, 158, 0.22),
+        0 8px 24px rgba(14, 165, 233, 0.18);
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.4s ease;
+}
+
+.bubble-orb-skin::after {
+    content: "";
+    position: absolute;
+    top: 16%;
+    left: 20%;
+    width: 24%;
+    height: 14%;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.72);
+    transform: rotate(-28deg);
+    filter: blur(0.5px);
+}
+
+.bubble-orb-ring {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 2px solid rgba(125, 211, 252, 0.85);
+    box-shadow: 0 0 14px rgba(244, 114, 182, 0.45);
+    opacity: 0;
+    pointer-events: none;
+}
+
+.bubble-orb--lg {
+    width: 118px;
+    height: 118px;
+    right: 26px;
+    top: 22px;
+    animation: bubbleDriftA var(--float-duration, 6.7s) ease-in-out var(--float-delay, 0s) infinite;
+}
+
+.bubble-orb--md {
+    width: 64px;
+    height: 64px;
+    right: 132px;
+    top: 72px;
+    animation: bubbleDriftB var(--float-duration, 4.9s) ease-in-out var(--float-delay, -1.7s) infinite;
+}
+
+.bubble-orb--sm {
+    width: 36px;
+    height: 36px;
+    right: 96px;
+    bottom: 62px;
+    animation: bubbleDriftC var(--float-duration, 3.7s) ease-in-out var(--float-delay, -2.4s) infinite;
+}
+
+.bubble-card:hover .bubble-orb-skin {
+    box-shadow:
+        inset 0 0 22px rgba(56, 189, 248, 0.45),
+        inset -6px -8px 18px rgba(255, 107, 158, 0.35),
+        0 0 28px rgba(56, 189, 248, 0.32);
+}
+
+.bubble-orb.is-popping .bubble-orb-skin {
+    animation: bubblePopRegrow var(--pop-duration, 1.15s) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.bubble-orb.is-popping .bubble-orb-ring {
+    animation: bubblePopRing var(--ring-duration, 0.52s) ease-out forwards;
+}
+
+@keyframes bubblePopRegrow {
+    0%   { transform: scale(1) rotate(0deg); opacity: 1; }
+    12%  { transform: scale(var(--pop-stretch, 1.24)) rotate(var(--pop-tilt, 6deg)); opacity: 0.95; }
+    23%  { transform: scale(1.48) rotate(calc(var(--pop-tilt, 6deg) * -0.5)); opacity: 0; }
+    24%  { transform: scale(0.05) rotate(0deg); opacity: 0; }
+    45%  { transform: scale(0.05) rotate(0deg); opacity: 0; }
+    74%  { transform: scale(1.1) rotate(calc(var(--pop-tilt, 6deg) * 0.4)); opacity: 1; }
+    88%  { transform: scale(0.97) rotate(calc(var(--pop-tilt, 6deg) * -0.2)); opacity: 1; }
+    100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+@keyframes bubblePopRing {
+    0%   { transform: scale(0.85); opacity: 0; }
+    20%  { transform: scale(1.05); opacity: 0.9; }
+    100% { transform: scale(var(--ring-scale, 1.8)); opacity: 0; }
+}
+
+.bubble-title {
+    position: relative;
+    display: inline-block;
+}
+
+.bubble-card:hover .bubble-title {
+    background: linear-gradient(90deg, #ffffff, #7dd3fc, #f9a8d4, #ffffff);
+    background-size: 220% 100%;
+    animation: bubbleShimmer 2s ease-in-out infinite;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: none;
+}
+
+@keyframes bubbleDriftA {
+    0%, 100% { transform: translate(0px, 0px) scale(1); }
+    33%      { transform: translate(-5px, -8px) scale(1.03); }
+    66%      { transform: translate(4px, -4px) scale(0.98); }
+}
+
+@keyframes bubbleDriftB {
+    0%, 100% { transform: translate(0px, 0px) scale(1); }
+    30%      { transform: translate(6px, -6px) scale(0.97); }
+    65%      { transform: translate(-4px, 5px) scale(1.04); }
+}
+
+@keyframes bubbleDriftC {
+    0%, 100% { transform: translate(0px, 0px) scale(1); }
+    40%      { transform: translate(-6px, -7px) scale(1.05); }
+    75%      { transform: translate(5px, -2px) scale(0.97); }
+}
+
+@keyframes bubbleShimmer {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 100% 50%; }
+}
+
 /* --- HERO ANIMATION --- */
 
 .hero-card #wrapper {
@@ -534,6 +699,23 @@ a { text-decoration: none; color: inherit; transition: opacity 0.2s ease; }
 
     /* Ambit Mobile Tuning */
     .ambit-bounding-box {
+        display: none;
+    }
+
+    /* Bubble Factory Mobile Tuning */
+    .bubble-orb--lg {
+        width: 82px;
+        height: 82px;
+        right: 16px;
+        top: 16px;
+    }
+    .bubble-orb--md {
+        width: 44px;
+        height: 44px;
+        right: 92px;
+        top: 52px;
+    }
+    .bubble-orb--sm {
         display: none;
     }
 }

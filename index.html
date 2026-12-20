@@ -155,6 +155,43 @@
             <i class="ri-bar-chart-grouped-line" style="position: absolute; bottom: -15px; right: -15px; font-size: 5rem; opacity: 0.1; transform: rotate(-5deg);"></i>
         </a>
 
+        <a href="https://architrixs.github.io/bubble-factory/" class="bento-item bg-bubble span-2x1 bubble-card" aria-label="Bubble Factory: 3D iridescent bubble clicker and idle factory game">
+            <div class="noise-overlay"></div>
+            <div class="bubble-stage" aria-hidden="true">
+                <div class="bubble-orb bubble-orb--lg">
+                    <span class="bubble-orb-skin"></span>
+                    <span class="bubble-orb-ring"></span>
+                </div>
+                <div class="bubble-orb bubble-orb--md">
+                    <span class="bubble-orb-skin"></span>
+                    <span class="bubble-orb-ring"></span>
+                </div>
+                <div class="bubble-orb bubble-orb--sm">
+                    <span class="bubble-orb-skin"></span>
+                    <span class="bubble-orb-ring"></span>
+                </div>
+            </div>
+
+            <div class="pos-top-left">
+                <div style="border: 1px solid rgba(255,255,255,0.3); padding: 4px 8px; border-radius: 4px; display: inline-flex; align-items: center; gap: 8px;">
+                    <i class="ri-bubble-chart-line" style="font-size: 0.85rem; opacity: 0.9; color: #7dd3fc;"></i>
+                    <span class="type-tech" style="font-size: 0.75rem;">3D CLICKER</span>
+                </div>
+            </div>
+
+            <div class="pos-btm-left" style="max-width: 70%; padding-bottom: 5px;">
+                <h3 class="type-poster hover-stretch bubble-title" style="font-size: clamp(2.1rem, 3vw, 2.85rem); line-height: 0.95; margin-bottom: 8px;">BUBBLE<br>FACTORY</h3>
+                <p class="type-editorial" style="font-size: 1.1rem; opacity: 0.9; line-height: 1.3;">
+                    Iridescent 3D bubble clicker &amp; idle factory
+                </p>
+            </div>
+
+            <div class="pos-btm-right" style="display: flex; align-items: center; gap: 10px;">
+                <span class="type-tech" style="opacity: 0.7;">PLAY</span>
+                <i class="ri-arrow-right-up-line" style="font-size: 1.5rem;"></i>
+            </div>
+        </a>
+
         <a href="https://architrixs.github.io/KhojCraft" class="bento-item bg-teal span-2x1 khojcraft-card torch-card" aria-label="KhojCraft: printable, screen-free treasure hunt generator">
             <div class="noise-overlay"></div>
             <i class="ri-treasure-map-line khojcraft-glyph" aria-hidden="true"></i>
@@ -523,6 +560,39 @@
                     if (!t) return;
                     setFromEvent(card, t.clientX, t.clientY);
                 }, { passive: true });
+            });
+        })();
+
+        // BUBBLE POP & REGROW ON HOVER (scoped to .bubble-orb)
+        (function initBubbleOrbs() {
+            const orbs = document.querySelectorAll('.bubble-orb');
+            if (!orbs.length) return;
+
+            const rand = (min, max) => min + Math.random() * (max - min);
+
+            orbs.forEach((orb) => {
+                const skin = orb.querySelector('.bubble-orb-skin');
+                if (!skin) return;
+
+                orb.style.setProperty('--float-duration', `${rand(3.4, 7.2).toFixed(2)}s`);
+                orb.style.setProperty('--float-delay', `${(-rand(0, 5)).toFixed(2)}s`);
+
+                orb.addEventListener('mouseenter', () => {
+                    if (orb.classList.contains('is-popping')) return;
+                    orb.style.setProperty('--pop-duration', `${rand(0.85, 1.45).toFixed(2)}s`);
+                    orb.style.setProperty('--ring-duration', `${rand(0.42, 0.65).toFixed(2)}s`);
+                    orb.style.setProperty('--ring-scale', rand(1.55, 2.05).toFixed(2));
+                    orb.style.setProperty('--pop-stretch', rand(1.18, 1.34).toFixed(2));
+                    orb.style.setProperty('--pop-tilt', `${rand(-14, 14).toFixed(1)}deg`);
+                    orb.classList.add('is-popping');
+                });
+
+                skin.addEventListener('animationend', (e) => {
+                    if (e.animationName === 'bubblePopRegrow') {
+                        orb.classList.remove('is-popping');
+                        orb.style.setProperty('--float-duration', `${rand(3.4, 7.2).toFixed(2)}s`);
+                    }
+                });
             });
         })();
     </script>
